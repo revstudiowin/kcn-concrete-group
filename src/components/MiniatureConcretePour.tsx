@@ -21,19 +21,22 @@ export function MiniatureConcretePour() {
     const height = container.clientHeight || 600;
     const aspect = width / height;
 
-    const targetHFov = 28 * (Math.PI / 180);
-    const vFov =
-      (2 * Math.atan(Math.tan(targetHFov / 2) / Math.max(aspect, 0.25)) * 180) /
-      Math.PI;
+    const getCameraFov = (currentAspect: number) => {
+      const targetHFov = (width < 165 ? 36 : 30) * (Math.PI / 180);
+      const vFov =
+        (2 * Math.atan(Math.tan(targetHFov / 2) / Math.max(currentAspect, 0.12)) * 180) /
+        Math.PI;
+      return Math.min(Math.max(vFov, 32), 105);
+    };
 
     const camera = new THREE.PerspectiveCamera(
-      Math.min(Math.max(vFov, 30), 68),
+      getCameraFov(aspect),
       aspect,
       0.1,
       60
     );
-    camera.position.set(5.4, 2.1, 5.8);
-    camera.lookAt(0.1, 0.35, 0);
+    camera.position.set(5.4, 2.0, 5.8);
+    camera.lookAt(0.15, 0.45, 0);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -473,12 +476,13 @@ export function MiniatureConcretePour() {
       const h = container.clientHeight;
       if (w === 0 || h === 0) return;
       const nextAspect = w / h;
+      const nextTargetHFov = (w < 165 ? 36 : 30) * (Math.PI / 180);
       const nextVFov =
         (2 *
-          Math.atan(Math.tan(targetHFov / 2) / Math.max(nextAspect, 0.25)) *
+          Math.atan(Math.tan(nextTargetHFov / 2) / Math.max(nextAspect, 0.12)) *
           180) /
         Math.PI;
-      camera.fov = Math.min(Math.max(nextVFov, 30), 68);
+      camera.fov = Math.min(Math.max(nextVFov, 32), 105);
       camera.aspect = nextAspect;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -656,11 +660,11 @@ export function MiniatureConcretePour() {
   return (
     <aside
       aria-hidden="true"
-      className="pointer-events-none fixed right-1 top-[115px] bottom-0 z-30 flex flex-col items-end sm:right-4 sm:top-[175px] lg:right-6 lg:top-[200px]"
+      className="pointer-events-none fixed right-1 top-[96px] bottom-0 z-30 flex flex-col items-end sm:right-4 sm:top-[175px] lg:right-6 lg:top-[200px]"
     >
       <div
         ref={mountRef}
-        className="h-full w-[115px] opacity-85 sm:w-[195px] sm:opacity-95 lg:w-[235px]"
+        className="h-full w-[140px] opacity-90 sm:w-[195px] sm:opacity-95 lg:w-[235px]"
       />
 
       <div className="hidden sm:flex items-center gap-2 rounded-full border border-[#202326]/15 bg-[#F4F3EF]/85 px-3 py-1 backdrop-blur-sm shadow-sm absolute bottom-4 right-2">

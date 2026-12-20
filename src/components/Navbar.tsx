@@ -57,18 +57,18 @@ export function Navbar() {
             />
             <div className="flex min-w-0 flex-col leading-tight lg:hidden">
               <span
-                className={`truncate text-[10px] font-semibold uppercase tracking-[0.08em] ${
+                className={`truncate text-[9.5px] font-semibold uppercase tracking-[0.06em] ${
                   isScrolled ? 'text-white/90' : 'text-[#202326]'
                 }`}
               >
-                Commercial &amp; Domestic
+                Commercial &amp; Domestic Concrete Construction
               </span>
               <span
-                className={`truncate text-[9px] font-medium uppercase tracking-[0.12em] ${
+                className={`truncate text-[9px] font-medium uppercase tracking-[0.1em] ${
                   isScrolled ? 'text-[#3BA1F2]' : 'text-[#1D70B6]'
                 }`}
               >
-                Melbourne, Victoria
+                Concrete Pour · Melbourne, Victoria
               </span>
             </div>
           </a>
@@ -171,8 +171,8 @@ export function Navbar() {
       >
         <div className="flex h-full flex-col justify-between px-6 pt-28 pb-10">
           <div>
-            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#3BA1F2]">
-              Commercial &amp; Domestic Concrete · Melbourne, Victoria
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3BA1F2]">
+              Commercial &amp; Domestic Concrete Construction · Concrete Pour · Melbourne, Victoria
             </p>
             <nav className="flex flex-col border-t border-white/10" aria-label="Mobile Navigation">
             {NAV_LINKS.map((link, idx) => (

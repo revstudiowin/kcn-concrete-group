@@ -58,8 +58,8 @@ export function HeroSection() {
         <div className="relative z-20 w-full max-w-4xl mx-auto text-center">
           <div className="hero-stagger mb-3.5 sm:mb-5 inline-flex items-center gap-2 border border-[#1D70B6]/25 bg-white/85 px-3 py-1 backdrop-blur-sm">
             <span className="h-1.5 w-1.5 shrink-0 bg-[#1D70B6]" />
-            <span className="font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#1D70B6]">
-              MELBOURNE, VICTORIA · COMMERCIAL &amp; DOMESTIC
+            <span className="font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#1D70B6]">
+              MELBOURNE, VICTORIA · COMMERCIAL &amp; DOMESTIC CONCRETE CONSTRUCTION
             </span>
           </div>
 

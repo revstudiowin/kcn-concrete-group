@@ -636,7 +636,7 @@ export function MiniatureConcretePour() {
   return (
     <aside
       aria-hidden="true"
-      className="pointer-events-none fixed right-2 bottom-2 z-30 flex flex-col items-end sm:right-5 sm:bottom-4"
+      className="pointer-events-none fixed right-1 top-[130px] z-30 flex flex-col items-end sm:right-4 sm:top-[185px] lg:right-6 lg:top-[215px]"
     >
       <div
         ref={mountRef}

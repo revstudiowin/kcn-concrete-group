@@ -39,22 +39,38 @@ export function Navbar() {
             : 'bg-[#F4F3EF]/85 backdrop-blur-md border-b border-[#202326]/8 py-3 text-[#202326]'
         }`}
       >
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 md:px-10 lg:px-14">
-          {/* Prominent Brand Logo */}
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-2.5 px-3.5 sm:gap-4 sm:px-6 md:px-10 lg:px-14">
+          {/* Prominent Brand Logo + Mobile Descriptor */}
           <a
             href="#home"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('#home');
             }}
-            className="group flex shrink-0 items-center focus:outline-none"
+            className="group flex min-w-0 items-center gap-2.5 focus:outline-none sm:gap-3.5"
             aria-label="KCN Concrete Group Home"
           >
             <img
               src="/images/kcn-logo.png"
               alt="KCN Concrete Group Pty Ltd"
-              className="h-11 w-auto rounded-md object-contain shadow-sm transition-transform duration-300 group-hover:scale-[1.03] sm:h-16 md:h-[68px]"
+              className="h-14 w-auto shrink-0 rounded-md object-contain shadow-sm transition-transform duration-300 group-hover:scale-[1.03] sm:h-16 md:h-[68px]"
             />
+            <div className="flex min-w-0 flex-col leading-tight lg:hidden">
+              <span
+                className={`truncate text-[10px] font-semibold uppercase tracking-[0.08em] ${
+                  isScrolled ? 'text-white/90' : 'text-[#202326]'
+                }`}
+              >
+                Commercial &amp; Domestic
+              </span>
+              <span
+                className={`truncate text-[9px] font-medium uppercase tracking-[0.12em] ${
+                  isScrolled ? 'text-[#3BA1F2]' : 'text-[#1D70B6]'
+                }`}
+              >
+                Melbourne, Victoria
+              </span>
+            </div>
           </a>
 
           {/* Tactile Pill Navigation & Action Buttons (Designjoy-inspired) */}
@@ -114,25 +130,26 @@ export function Navbar() {
           </div>
 
           {/* Mobile Action + Hamburger */}
-          <div className="flex items-center gap-2.5 lg:hidden">
+          <div className="flex shrink-0 items-center gap-2 lg:hidden">
             <a
               href="#contact"
               onClick={(e) => {
                 e.preventDefault();
                 handleNavClick('#contact');
               }}
-              className="hidden items-center gap-1.5 rounded-xl bg-gradient-to-b from-[#2580CC] to-[#165A94] px-4 py-2.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_12px_rgba(29,112,182,0.3)] sm:inline-flex"
+              className="inline-flex items-center gap-1 rounded-xl bg-gradient-to-b from-[#2580CC] to-[#165A94] px-3.5 py-2.5 text-[11px] font-semibold tracking-tight text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_12px_rgba(29,112,182,0.3)] sm:px-4 sm:text-xs"
             >
-              <span>Request a Quote</span>
+              <span>Quote</span>
+              <ArrowUpRight className="h-3.5 w-3.5 hidden sm:inline" />
             </a>
 
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-colors hover:border-[#1D70B6] hover:text-[#1D70B6] ${
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors hover:border-[#1D70B6] hover:text-[#1D70B6] ${
                 isScrolled
                   ? 'border-white/15 bg-white/5 text-white'
-                  : 'border-[#202326]/15 bg-white/80 text-[#202326]'
+                  : 'border-[#202326]/15 bg-white/85 text-[#202326] shadow-xs'
               }`}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
@@ -153,7 +170,11 @@ export function Navbar() {
         aria-hidden={!mobileOpen}
       >
         <div className="flex h-full flex-col justify-between px-6 pt-28 pb-10">
-          <nav className="flex flex-col border-t border-white/10" aria-label="Mobile Navigation">
+          <div>
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#3BA1F2]">
+              Commercial &amp; Domestic Concrete · Melbourne, Victoria
+            </p>
+            <nav className="flex flex-col border-t border-white/10" aria-label="Mobile Navigation">
             {NAV_LINKS.map((link, idx) => (
               <a
                 key={link.href}
@@ -176,6 +197,7 @@ export function Navbar() {
               </a>
             ))}
           </nav>
+          </div>
 
           <div className="space-y-5">
             <a

@@ -17,12 +17,23 @@ export function MiniatureConcretePour() {
     ).matches;
 
     const scene = new THREE.Scene();
-    const width = container.clientWidth || 240;
-    const height = container.clientHeight || 280;
+    const width = container.clientWidth || 235;
+    const height = container.clientHeight || 600;
+    const aspect = width / height;
 
-    const camera = new THREE.PerspectiveCamera(30, width / height, 0.1, 50);
-    camera.position.set(4.9, 3.6, 5.4);
-    camera.lookAt(0.05, 0.95, 0);
+    const targetHFov = 28 * (Math.PI / 180);
+    const vFov =
+      (2 * Math.atan(Math.tan(targetHFov / 2) / Math.max(aspect, 0.25)) * 180) /
+      Math.PI;
+
+    const camera = new THREE.PerspectiveCamera(
+      Math.min(Math.max(vFov, 30), 68),
+      aspect,
+      0.1,
+      60
+    );
+    camera.position.set(5.4, 2.1, 5.8);
+    camera.lookAt(0.1, 0.35, 0);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -138,9 +149,9 @@ export function MiniatureConcretePour() {
     shadowPlane.receiveShadow = true;
     scene.add(shadowPlane);
 
-    // --- 1. DETAILED INDUSTRIAL CONCRETE PLACING BOOM (Mounted on Right) ---
+    // --- 1. DETAILED INDUSTRIAL CONCRETE PLACING BOOM (Upper Right) ---
     const boomBase = new THREE.Group();
-    boomBase.position.set(1.12, 0.35, -0.32);
+    boomBase.position.set(1.05, 1.55, -0.32);
     scene.add(boomBase);
 
     // Heavy central chassis + 4 angled outrigger legs with stabilizer pads
@@ -309,9 +320,9 @@ export function MiniatureConcretePour() {
     tipMarker.position.set(0.04, 1.48, 0);
     arm2Pivot.add(tipMarker);
 
-    // --- 2. FOOTER-ONLY FORMWORK SLAB (Hidden while scrolling, appears at footer!) ---
+    // --- 2. FOOTER-ONLY FORMWORK SLAB (Sits below machine at footer) ---
     const slabGroup = new THREE.Group();
-    slabGroup.position.set(-0.28, -2.5, 0.12);
+    slabGroup.position.set(-0.28, -3.5, 0.12);
     scene.add(slabGroup);
 
     const bedW = 1.95;
@@ -461,7 +472,14 @@ export function MiniatureConcretePour() {
       const w = container.clientWidth;
       const h = container.clientHeight;
       if (w === 0 || h === 0) return;
-      camera.aspect = w / h;
+      const nextAspect = w / h;
+      const nextVFov =
+        (2 *
+          Math.atan(Math.tan(targetHFov / 2) / Math.max(nextAspect, 0.25)) *
+          180) /
+        Math.PI;
+      camera.fov = Math.min(Math.max(nextVFov, 30), 68);
+      camera.aspect = nextAspect;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
@@ -504,9 +522,11 @@ export function MiniatureConcretePour() {
         setPhase(nextPhase);
       }
 
-      // Position footer slab: hidden below (-2.5) until 76% scroll, then smoothly meets 0
+      // Position footer slab well below the machine (-1.65 at footer, hidden below -4.2 while scrolling)
+      const targetSlabY = -1.65;
       slabGroup.visible = slabReveal > 0.01;
-      slabGroup.position.y = -2.2 * (1 - slabReveal);
+      slabGroup.position.y = targetSlabY - 2.6 * (1 - slabReveal);
+      shadowPlane.position.y = slabGroup.position.y;
       shadowPlane.visible = slabReveal > 0.3;
 
       // Subtle calm mechanical boom movement
@@ -529,7 +549,7 @@ export function MiniatureConcretePour() {
 
       hoseEnd.set(
         -0.28 + nozzleSwayX,
-        1.26 + boomLift * 0.35,
+        2.42 + boomLift * 0.35,
         0.12 + nozzleSwayZ
       );
 
@@ -567,9 +587,9 @@ export function MiniatureConcretePour() {
       // Transition concrete gloss from wet pour to levelled finish at footer
       wetConcreteMat.roughness = 0.16 + (1 - pourFactor) * 0.42;
 
-      // Stream target: pours ALL THE WAY DOWN (-1.8) when scrolling, or lands on rising slab at footer
+      // Stream target: pours ALL THE WAY DOWN below the machine (-4.2) when scrolling, or lands on rising slab at footer
       const slabSurfaceY = slabGroup.position.y + 0.04 + 0.19 * slabScaleY + 0.02;
-      const streamBottomY = slabReveal > 0.1 ? Math.max(-1.8, slabSurfaceY) : -1.8;
+      const streamBottomY = slabReveal > 0.1 ? Math.max(-4.2, slabSurfaceY) : -4.2;
       const streamHeight = Math.max(0.05, hoseEnd.y - streamBottomY);
 
       if (pourFactor > 0.02 && !prefersReducedMotion) {
@@ -636,14 +656,14 @@ export function MiniatureConcretePour() {
   return (
     <aside
       aria-hidden="true"
-      className="pointer-events-none fixed right-1 top-[130px] z-30 flex flex-col items-end sm:right-4 sm:top-[185px] lg:right-6 lg:top-[215px]"
+      className="pointer-events-none fixed right-1 top-[115px] bottom-0 z-30 flex flex-col items-end sm:right-4 sm:top-[175px] lg:right-6 lg:top-[200px]"
     >
       <div
         ref={mountRef}
-        className="h-[115px] w-[100px] opacity-80 sm:h-[225px] sm:w-[195px] sm:opacity-95 lg:h-[275px] lg:w-[235px]"
+        className="h-full w-[115px] opacity-85 sm:w-[195px] sm:opacity-95 lg:w-[235px]"
       />
 
-      <div className="hidden sm:flex items-center gap-2 rounded-full border border-[#202326]/15 bg-[#F4F3EF]/85 px-3 py-1 backdrop-blur-sm shadow-sm -mt-3 mr-2">
+      <div className="hidden sm:flex items-center gap-2 rounded-full border border-[#202326]/15 bg-[#F4F3EF]/85 px-3 py-1 backdrop-blur-sm shadow-sm absolute bottom-4 right-2">
         <span
           className={`h-1.5 w-1.5 rounded-full ${
             phase === 'FINISHED'

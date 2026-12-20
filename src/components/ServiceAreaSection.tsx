@@ -8,17 +8,17 @@ export function ServiceAreaSection() {
   return (
     <section
       id="locations"
-      className="relative bg-[#F4F3EF] text-[#202326] py-16 sm:py-24 md:py-32 lg:py-36 border-t border-[#202326]/12 overflow-hidden"
+      className="relative bg-[#F4F3EF] text-[#202326] py-14 sm:py-24 md:py-32 lg:py-36 border-t border-[#202326]/12 overflow-hidden"
     >
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10 lg:px-14">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 md:px-10 lg:px-14">
         {/* Header */}
-        <div className="reveal-up mb-16 flex flex-col gap-6 border-b border-[#202326]/15 pb-10 lg:flex-row lg:items-end lg:justify-between">
+        <div className="reveal-up mb-10 sm:mb-16 flex flex-col gap-4 sm:gap-6 border-b border-[#202326]/15 pb-7 sm:pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="mb-4 flex items-center gap-3">
+            <div className="mb-3 sm:mb-4 flex items-center gap-3">
               <span className="inline-block h-2 w-2 bg-[#1D70B6]" />
               <span className="section-label text-[#202326]">WHERE WE WORK</span>
             </div>
-            <h2 className="font-display text-4xl font-bold leading-[1.0] tracking-[-0.03em] text-[#202326] sm:text-5xl xl:text-[3.75rem]">
+            <h2 className="font-display text-[1.75rem] leading-[1.08] font-bold tracking-[-0.03em] text-[#202326] sm:text-5xl sm:leading-[1.0] xl:text-[3.75rem]">
               PROUDLY WORKING
               <span className="block text-[#1D70B6]">ACROSS MELBOURNE.</span>
             </h2>
@@ -34,7 +34,7 @@ export function ServiceAreaSection() {
         {/* Map-Inspired Architectural Schematic + Directory */}
         <div className="grid grid-cols-1 gap-8 lg:gap-10 lg:grid-cols-12 items-stretch">
           {/* Left: Minimalist Architectural Schematic */}
-          <div className="reveal-in-left lg:col-span-7 relative overflow-hidden border border-[#202326]/15 bg-[#202326] p-5 sm:p-8 flex flex-col justify-between min-h-[340px] sm:min-h-[420px]">
+          <div className="reveal-in-left lg:col-span-7 relative overflow-hidden border border-[#202326]/15 bg-[#202326] p-4 sm:p-8 flex flex-col justify-between min-h-[260px] sm:min-h-[420px]">
             <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#777C80]">
               <span>Greater Melbourne &amp; Peninsula Corridor</span>
               <span className="text-[#3BA1F2] font-semibold">VIC // 37.8136° S</span>
@@ -180,7 +180,7 @@ export function ServiceAreaSection() {
                     type="button"
                     onMouseEnter={() => setActiveLocation(loc.name)}
                     onClick={() => setActiveLocation(loc.name)}
-                    className={`flex w-full items-center justify-between px-7 py-4.5 text-left transition-colors duration-200 cursor-pointer ${
+                    className={`flex w-full items-center justify-between px-5 py-3.5 sm:px-7 sm:py-4.5 text-left transition-colors duration-200 cursor-pointer ${
                       isActive ? 'bg-[#202326] text-white' : 'hover:bg-[#F4F3EF]'
                     }`}
                   >

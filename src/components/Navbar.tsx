@@ -39,7 +39,7 @@ export function Navbar() {
             : 'bg-[#F4F3EF]/85 backdrop-blur-md border-b border-[#202326]/8 py-3 text-[#202326]'
         }`}
       >
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 md:px-10 lg:px-14">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 md:px-10 lg:px-14">
           {/* Prominent Brand Logo */}
           <a
             href="#home"
@@ -53,7 +53,7 @@ export function Navbar() {
             <img
               src="/images/kcn-logo.png"
               alt="KCN Concrete Group Pty Ltd"
-              className="h-14 w-auto rounded-md object-contain shadow-sm transition-transform duration-300 group-hover:scale-[1.03] sm:h-16 md:h-[68px]"
+              className="h-11 w-auto rounded-md object-contain shadow-sm transition-transform duration-300 group-hover:scale-[1.03] sm:h-16 md:h-[68px]"
             />
           </a>
 

@@ -9,18 +9,18 @@ export function Footer() {
 
   return (
     <footer className="bg-[#181A1D] text-white border-t border-white/10 overflow-hidden">
-      <div className="mx-auto max-w-[1400px] px-6 py-14 md:px-10 lg:px-14 lg:py-20">
+      <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6 md:px-10 lg:px-14 lg:py-20">
         {/* Monumental All-Caps Display Wordmark Above Contacts & Details */}
-        <div className="reveal-up border-b border-white/12 pb-10 mb-12 lg:pb-14 lg:mb-16">
-          <p className="section-label text-[#3BA1F2] mb-3">
+        <div className="reveal-up border-b border-white/12 pb-8 mb-10 sm:pb-10 sm:mb-12 lg:pb-14 lg:mb-16">
+          <p className="section-label text-[#3BA1F2] mb-2 sm:mb-3 text-[10px] sm:text-xs">
             COMMERCIAL &amp; DOMESTIC CONCRETE CONSTRUCTION
           </p>
-          <h2 className="font-display font-bold uppercase tracking-[-0.04em] leading-[0.9] text-white text-[clamp(2.25rem,8.2vw,7.75rem)] break-words">
+          <h2 className="font-display font-bold uppercase tracking-[-0.04em] leading-[0.92] text-white text-[clamp(1.85rem,7.8vw,7.75rem)] break-words">
             KCN CONCRETE <span className="text-[#3BA1F2]">GROUP</span>
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 sm:gap-12 md:grid-cols-12">
           {/* Branding & Description */}
           <div className="md:col-span-5 space-y-5">
             <a
@@ -35,7 +35,7 @@ export function Footer() {
               <img
                 src="/images/kcn-logo.png"
                 alt="KCN Concrete Group Pty Ltd"
-                className="h-20 w-auto rounded-md object-contain sm:h-24"
+                className="h-14 w-auto rounded-md object-contain sm:h-20 md:h-24"
               />
             </a>
 

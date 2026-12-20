@@ -11,17 +11,17 @@ export function PortfolioSection() {
   return (
     <section
       id="work"
-      className="relative bg-[#F4F3EF] text-[#202326] py-16 sm:py-24 md:py-32 lg:py-36 border-t border-[#202326]/12 overflow-hidden"
+      className="relative bg-[#F4F3EF] text-[#202326] py-14 sm:py-24 md:py-32 lg:py-36 border-t border-[#202326]/12 overflow-hidden"
     >
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10 lg:px-14">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 md:px-10 lg:px-14">
         {/* Section Header */}
-        <div className="reveal-up mb-14 flex flex-col gap-6 border-b border-[#202326]/15 pb-10 lg:flex-row lg:items-end lg:justify-between">
+        <div className="reveal-up mb-10 sm:mb-14 flex flex-col gap-5 sm:gap-6 border-b border-[#202326]/15 pb-7 sm:pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="mb-4 flex items-center gap-3">
+            <div className="mb-3 sm:mb-4 flex items-center gap-3">
               <span className="inline-block h-2 w-2 bg-[#1D70B6]" />
               <span className="section-label text-[#202326]">SELECTED WORK</span>
             </div>
-            <h2 className="font-display text-4xl font-bold leading-[1.0] tracking-[-0.03em] text-[#202326] sm:text-5xl xl:text-[3.75rem]">
+            <h2 className="font-display text-[1.75rem] leading-[1.08] font-bold tracking-[-0.03em] text-[#202326] sm:text-5xl sm:leading-[1.0] xl:text-[3.75rem]">
               OUR WORK SPEAKS
               <span className="block text-[#1D70B6]">IN CONCRETE.</span>
             </h2>
@@ -57,13 +57,13 @@ export function PortfolioSection() {
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between p-8 lg:col-span-4 lg:p-10 text-white">
+              <div className="flex flex-col justify-between p-5 sm:p-8 lg:col-span-4 lg:p-10 text-white">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-[#3BA1F2]">
                     <MapPin className="h-3.5 w-3.5" />
                     <span>{featured.location}</span>
                   </div>
-                  <h3 className="mt-4 font-display text-3xl font-bold leading-tight text-white lg:text-4xl">
+                  <h3 className="mt-3 sm:mt-4 font-display text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl">
                     {featured.title}
                   </h3>
                   <div className="mt-6 h-px w-12 bg-[#1D70B6]" />
@@ -94,13 +94,13 @@ export function PortfolioSection() {
               </div>
             </div>
 
-            <div className="flex flex-1 flex-col justify-between p-8">
+            <div className="flex flex-1 flex-col justify-between p-5 sm:p-8">
               <div>
                 <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-[#1D70B6]">
                   <MapPin className="h-3.5 w-3.5" />
                   <span>{second.location}</span>
                 </div>
-                <h3 className="mt-3 font-display text-2xl font-bold text-[#202326] sm:text-3xl">
+                <h3 className="mt-2.5 sm:mt-3 font-display text-xl font-bold text-[#202326] sm:text-3xl">
                   {second.title}
                 </h3>
               </div>
@@ -126,13 +126,13 @@ export function PortfolioSection() {
               </div>
             </div>
 
-            <div className="flex flex-1 flex-col justify-between p-8">
+            <div className="flex flex-1 flex-col justify-between p-5 sm:p-8">
               <div>
                 <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-[#1D70B6]">
                   <MapPin className="h-3.5 w-3.5" />
                   <span>{third.location}</span>
                 </div>
-                <h3 className="mt-3 font-display text-2xl font-bold text-[#202326] sm:text-3xl">
+                <h3 className="mt-2.5 sm:mt-3 font-display text-xl font-bold text-[#202326] sm:text-3xl">
                   {third.title}
                 </h3>
               </div>

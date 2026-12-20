@@ -128,10 +128,10 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative bg-[#202326] text-white py-16 sm:py-24 md:py-32 lg:py-36 border-t border-white/10 bg-architectural-grid overflow-hidden"
+      className="relative bg-[#202326] text-white py-14 sm:py-24 md:py-32 lg:py-36 border-t border-white/10 bg-architectural-grid overflow-hidden"
     >
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10 lg:px-14">
-        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-14">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 md:px-10 lg:px-14">
+        <div className="grid grid-cols-1 gap-10 sm:gap-14 lg:grid-cols-12">
           {/* Left: Direct Contact & Strong Typography */}
           <div className="reveal-in-left lg:col-span-5 flex flex-col justify-between space-y-10">
             <div>
@@ -140,12 +140,12 @@ export function ContactSection() {
                 <span className="section-label text-white/80">CONTACT &amp; QUOTES</span>
               </div>
 
-              <h2 className="font-display text-4xl font-bold leading-[0.98] tracking-[-0.035em] text-white sm:text-5xl xl:text-[3.75rem]">
+              <h2 className="font-display text-[1.75rem] leading-[1.08] font-bold tracking-[-0.035em] text-white sm:text-5xl sm:leading-[0.98] xl:text-[3.75rem]">
                 LET&apos;S BUILD
                 <span className="block text-[#3BA1F2]">SOMETHING SOLID.</span>
               </h2>
 
-              <p className="mt-6 max-w-md text-base leading-relaxed text-white/75">
+              <p className="mt-4 sm:mt-6 max-w-md text-sm sm:text-base leading-relaxed text-white/75">
                 Have a commercial or domestic concrete project in mind? Get in touch with KCN
                 Concrete Group to discuss your requirements.
               </p>
@@ -221,7 +221,7 @@ export function ContactSection() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="border border-white/12 bg-[#353A3E]/45 p-6 sm:p-10 backdrop-blur-sm"
+              className="border border-white/12 bg-[#353A3E]/45 p-5 sm:p-10 backdrop-blur-sm"
             >
               <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-5">
                 <div>
